@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MathCalc Pro — Ultimate Mathematics Calculator & Reference</title>
+<meta name="description" content="Free online calculator with full math reference. Learn algebra, geometry, calculus, statistics and more. Formulas, theorems, and step-by-step explanations for students and professionals.">
+<meta name="keywords" content="math calculator, algebra calculator, geometry formulas, calculus reference, mathematics, online calculator, math help, trigonometry, statistics">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue:#1a6cff;--dark:#0d1117;--card:#161b22;--border:#30363d;
+  --text:#e6edf3;--muted:#8b949e;--accent:#58a6ff;--green:#3fb950;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:#f0f4ff;color:#1a1a2e;line-height:1.6}
+
+/* NAV */
+nav{background:#0d1b4b;padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:60px;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px #0006}
+.logo{color:#fff;font-size:1.4rem;font-weight:800;letter-spacing:-0.5px}
+.logo span{color:#4fc3f7}
+.nav-links a{color:#cce;text-decoration:none;margin-left:1.5rem;font-size:.9rem;transition:color .2s}
+.nav-links a:hover{color:#4fc3f7}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,#0d1b4b 0%,#1a3a7a 60%,#0d3060 100%);color:#fff;padding:5rem 2rem 4rem;text-align:center}
+.hero h1{font-size:clamp(2rem,5vw,3.5rem);font-weight:900;margin-bottom:1rem;line-height:1.15}
+.hero h1 span{color:#4fc3f7}
+.hero p{font-size:1.15rem;color:#aac4ff;max-width:620px;margin:0 auto 2rem}
+.hero-badges{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
+.badge{background:#ffffff18;border:1px solid #ffffff30;color:#ddeeff;padding:.3rem .9rem;border-radius:2rem;font-size:.85rem}
+
+/* SECTION LAYOUT */
+.section{padding:4rem 2rem;max-width:1100px;margin:0 auto}
+.section-title{font-size:1.8rem;font-weight:800;color:#0d1b4b;margin-bottom:.4rem}
+.section-subtitle{color:#556;margin-bottom:2.5rem}
+.divider{height:4px;width:60px;background:linear-gradient(90deg,#1a6cff,#4fc3f7);border-radius:2px;margin-bottom:2.5rem}
+
+/* CALCULATOR */
+.calc-wrapper{background:#fff;border-radius:20px;box-shadow:0 8px 40px #0002;padding:2rem;max-width:400px;margin:0 auto}
+.calc-display{background:#0d1b4b;border-radius:12px;padding:1rem 1.2rem;margin-bottom:1rem;text-align:right;min-height:80px;display:flex;flex-direction:column;justify-content:flex-end}
+.calc-expr{color:#aac4ff;font-size:.85rem;min-height:1.2em;word-break:break-all}
+.calc-main{color:#fff;font-size:2.2rem;font-weight:300;word-break:break-all}
+.calc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem}
+.calc-btn{padding:.9rem .5rem;border:none;border-radius:10px;font-size:1.05rem;font-weight:600;cursor:pointer;transition:transform .08s,filter .15s;user-select:none}
+.calc-btn:active{transform:scale(.93)}
+.btn-num{background:#e8ecff;color:#0d1b4b}
+.btn-num:hover{background:#d0d8ff}
+.btn-op{background:#1a3a7a;color:#fff}
+.btn-op:hover{filter:brightness(1.25)}
+.btn-eq{background:linear-gradient(135deg,#1a6cff,#4fc3f7);color:#fff;grid-column:span 1}
+.btn-eq:hover{filter:brightness(1.15)}
+.btn-clear{background:#ff4b6e;color:#fff}
+.btn-clear:hover{filter:brightness(1.15)}
+.btn-wide{grid-column:span 2}
+.calc-secret-hint{text-align:center;font-size:.78rem;color:#aaa;margin-top:.8rem}
+
+/* TOPICS GRID */
+.topics-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem}
+.topic-card{background:#fff;border-radius:16px;padding:1.5rem;box-shadow:0 2px 16px #0001;border-top:4px solid var(--tc,#1a6cff);transition:transform .2s,box-shadow .2s}
+.topic-card:hover{transform:translateY(-4px);box-shadow:0 8px 32px #0002}
+.topic-icon{font-size:2rem;margin-bottom:.6rem}
+.topic-card h3{font-size:1.1rem;color:#0d1b4b;margin-bottom:.5rem}
+.topic-card p{font-size:.88rem;color:#556;line-height:1.5}
+
+/* FORMULAS */
+.formulas-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.2rem}
+.formula-box{background:#fff;border-radius:14px;padding:1.3rem 1.5rem;box-shadow:0 2px 12px #0001;border-left:4px solid #1a6cff}
+.formula-box h4{font-size:.95rem;color:#0d1b4b;margin-bottom:.6rem;font-weight:700}
+.formula{font-family:'Courier New',monospace;background:#f0f4ff;padding:.4rem .8rem;border-radius:6px;font-size:.9rem;color:#1a3a7a;display:inline-block;margin:.2rem 0}
+
+/* STATS STRIP */
+.stats-strip{background:#0d1b4b;color:#fff;padding:3rem 2rem}
+.stats-inner{max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:2rem;text-align:center}
+.stat-num{font-size:2.5rem;font-weight:900;color:#4fc3f7}
+.stat-label{font-size:.9rem;color:#aac4ff;margin-top:.2rem}
+
+/* ARTICLES */
+.articles-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem}
+.article-card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 16px #0001;transition:transform .2s}
+.article-card:hover{transform:translateY(-3px)}
+.article-header{padding:1.5rem 1.5rem .5rem;background:linear-gradient(135deg,#e8ecff,#f0f4ff)}
+.article-header h3{color:#0d1b4b;font-size:1.05rem}
+.article-body{padding:1rem 1.5rem 1.5rem;font-size:.88rem;color:#445;line-height:1.6}
+.article-tag{display:inline-block;background:#e8ecff;color:#1a6cff;font-size:.75rem;padding:.2rem .6rem;border-radius:2rem;margin-bottom:.6rem;font-weight:600}
+
+/* FAQ */
+.faq-list{display:flex;flex-direction:column;gap:.8rem;max-width:750px}
+.faq-item{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px #0001}
+.faq-q{padding:1rem 1.3rem;font-weight:700;color:#0d1b4b;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-size:.95rem}
+.faq-q:hover{background:#f5f7ff}
+.faq-a{padding:0 1.3rem;max-height:0;overflow:hidden;transition:max-height .3s,padding .3s;font-size:.88rem;color:#445;line-height:1.6}
+.faq-a.open{max-height:200px;padding:.8rem 1.3rem 1rem}
+
+/* FOOTER */
+footer{background:#0d1b4b;color:#aac4ff;padding:3rem 2rem;text-align:center}
+footer .footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:2rem;max-width:900px;margin:0 auto 2rem;text-align:left}
+footer h4{color:#fff;margin-bottom:.8rem;font-size:.95rem}
+footer a{color:#aac4ff;text-decoration:none;display:block;font-size:.85rem;margin-bottom:.4rem}
+footer a:hover{color:#4fc3f7}
+.footer-copy{border-top:1px solid #1a3a7a;padding-top:1.5rem;font-size:.82rem;color:#667}
+
+/* ===================== ARCADE ===================== */
+#arcade{display:none;position:fixed;inset:0;background:#08001a;z-index:9999;overflow-y:auto}
+.arcade-header{background:linear-gradient(90deg,#1a0040,#0a0030);padding:1.2rem 2rem;display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #7700ff44;position:sticky;top:0;z-index:10}
+.arcade-logo{font-size:1.6rem;font-weight:900;background:linear-gradient(90deg,#ff00ff,#00ffff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.arcade-sub{color:#aa88ff;font-size:.85rem;margin-top:-.2rem}
+.exit-btn{background:linear-gradient(135deg,#ff0080,#ff4400);color:#fff;border:none;padding:.6rem 1.4rem;border-radius:8px;cursor:pointer;font-weight:700;font-size:.9rem;transition:filter .2s}
+.exit-btn:hover{filter:brightness(1.2)}
+.arcade-body{padding:2rem;max-width:1200px;margin:0 auto}
+.arcade-title{text-align:center;font-size:2rem;font-weight:900;color:#fff;margin-bottom:.5rem;text-shadow:0 0 30px #ff00ff88}
+.arcade-subtitle{text-align:center;color:#aa88ff;margin-bottom:2.5rem}
+.games-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1.2rem}
+.game-card{background:linear-gradient(135deg,#1a0040,#0a0020);border:1px solid #7700ff44;border-radius:16px;padding:1.5rem;cursor:pointer;transition:transform .2s,box-shadow .2s,border-color .2s;text-align:center}
+.game-card:hover{transform:translateY(-6px) scale(1.02);box-shadow:0 0 30px #ff00ff44;border-color:#ff00ff88}
+.game-emoji{font-size:2.8rem;margin-bottom:.6rem}
+.game-name{color:#fff;font-weight:800;font-size:1rem;margin-bottom:.3rem}
+.game-desc{color:#aa88ff;font-size:.78rem}
+
+/* GAME MODAL */
+.game-modal{display:none;position:fixed;inset:0;background:#000000cc;z-index:10000;align-items:center;justify-content:center}
+.game-modal.active{display:flex}
+.game-window{background:#0d001f;border:2px solid #7700ff;border-radius:20px;padding:1.5rem;max-width:600px;width:95vw;max-height:90vh;overflow-y:auto;position:relative}
+.game-window h2{color:#fff;margin-bottom:1rem;font-size:1.2rem;display:flex;align-items:center;gap:.5rem}
+.close-game{position:absolute;top:1rem;right:1rem;background:#ff0080;color:#fff;border:none;border-radius:50%;width:32px;height:32px;cursor:pointer;font-size:1rem;font-weight:900;display:flex;align-items:center;justify-content:center}
+canvas{display:block;border-radius:10px;border:1px solid #7700ff44}
+
+/* SNAKE */
+#snake-score,#breakout-score,#mole-score{color:#00ffcc;font-weight:700;margin-bottom:.5rem;font-size:1rem}
+
+/* TIC TAC TOE */
+.ttt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:270px;margin:.5rem auto}
+.ttt-cell{background:#1a0040;border:2px solid #7700ff44;border-radius:10px;height:80px;display:flex;align-items:center;justify-content:center;font-size:2.2rem;cursor:pointer;transition:background .15s}
+.ttt-cell:hover{background:#2a0060}
+.ttt-cell.x{color:#ff0080}
+.ttt-cell.o{color:#00ffcc}
+.ttt-status{color:#fff;text-align:center;margin:.6rem 0;font-weight:700}
+
+/* MEMORY */
+.mem-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:360px;margin:.5rem auto}
+.mem-card{background:#1a0040;border:2px solid #7700ff44;border-radius:10px;height:70px;display:flex;align-items:center;justify-content:center;font-size:1.8rem;cursor:pointer;transition:transform .3s,background .2s;user-select:none}
+.mem-card.flipped,.mem-card.matched{background:#2a0060;transform:rotateY(0)}
+.mem-card.matched{border-color:#00ffcc;cursor:default}
+.mem-card:not(.flipped):not(.matched){font-size:0}
+.mem-status{color:#fff;text-align:center;margin:.5rem 0}
+
+/* 2048 */
+.g2048{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#0a0020;padding:8px;border-radius:12px;max-width:280px;margin:.5rem auto}
+.g2048-cell{height:60px;display:flex;align-items:center;justify-content:center;border-radius:8px;font-weight:900;font-size:1.1rem;transition:background .15s}
+.g2048-score{color:#fff;text-align:center;margin-bottom:.4rem;font-weight:700}
+
+/* SIMON */
+.simon-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:260px;margin:.8rem auto}
+.simon-btn{height:100px;border-radius:16px;border:none;cursor:pointer;transition:filter .1s;opacity:.7}
+.simon-btn.lit{opacity:1;filter:brightness(2)}
+.simon-btn.red{background:#ff0040}
+.simon-btn.blue{background:#0040ff}
+.simon-btn.green{background:#00cc44}
+.simon-btn.yellow{background:#ffcc00}
+.simon-status{color:#fff;text-align:center;margin:.5rem 0}
+
+/* RPS */
+.rps-btns{display:flex;gap:1rem;justify-content:center;margin:.8rem 0;flex-wrap:wrap}
+.rps-btn{background:#1a0040;border:2px solid #7700ff44;color:#fff;border-radius:12px;padding:.8rem 1.4rem;font-size:1.5rem;cursor:pointer;transition:transform .15s,border-color .15s}
+.rps-btn:hover{transform:scale(1.1);border-color:#ff00ff}
+.rps-result{color:#fff;text-align:center;font-size:1.1rem;margin:.5rem 0;min-height:2em}
+.rps-score{color:#00ffcc;text-align:center;font-weight:700}
+
+/* WHACK */
+.mole-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:300px;margin:.8rem auto}
+.mole-hole{background:#1a0040;border:3px solid #7700ff44;border-radius:50%;height:80px;display:flex;align-items:center;justify-content:center;font-size:2.2rem;cursor:pointer;transition:transform .1s;user-select:none}
+.mole-hole:active{transform:scale(.9)}
+.mole-hole.active{border-color:#ff00ff}
+
+/* NUMBER GUESS */
+.guess-section{text-align:center}
+.guess-input{background:#1a0040;border:2px solid #7700ff;color:#fff;padding:.6rem 1rem;border-radius:8px;font-size:1.1rem;width:120px;text-align:center;outline:none}
+.guess-btn{background:linear-gradient(135deg,#7700ff,#ff00ff);color:#fff;border:none;padding:.6rem 1.4rem;border-radius:8px;cursor:pointer;font-weight:700;margin-left:.5rem}
+.guess-feedback{color:#fff;margin-top:.8rem;font-size:1rem;min-height:2em}
+.guess-attempts{color:#aa88ff;font-size:.85rem}
+
+/* REACTION */
+.reaction-box{background:#1a0040;border-radius:16px;padding:2rem;text-align:center;cursor:pointer;border:3px solid #7700ff44;transition:background .1s,border-color .1s;min-height:160px;display:flex;align-items:center;justify-content:center;flex-direction:column;user-select:none}
+.reaction-box.go{background:#00aa33;border-color:#00ff66}
+.reaction-box.wait{background:#990000;border-color:#ff0000}
+.reaction-text{color:#fff;font-size:1.3rem;font-weight:800}
+.reaction-time{color:#00ffcc;font-size:2rem;font-weight:900;margin-top:.5rem}
+
+/* GAME BUTTONS */
+.game-action-btn{background:linear-gradient(135deg,#7700ff,#ff00ff);color:#fff;border:none;padding:.55rem 1.3rem;border-radius:8px;cursor:pointer;font-weight:700;margin:.4rem .2rem;font-size:.9rem}
+.game-action-btn:hover{filter:brightness(1.15)}
+
+/* WORD SCRAMBLE */
+.scramble-word{font-size:2.5rem;font-weight:900;color:#00ffcc;text-align:center;letter-spacing:.3em;margin:1rem 0;text-transform:uppercase}
+.scramble-input{background:#1a0040;border:2px solid #7700ff;color:#fff;padding:.6rem 1rem;border-radius:8px;font-size:1.1rem;width:180px;text-align:center;outline:none;text-transform:uppercase}
+.scramble-hint{color:#aa88ff;font-size:.82rem;text-align:center;margin-top:.4rem}
+
+/* scrollbar */
+#arcade::-webkit-scrollbar{width:6px}
+#arcade::-webkit-scrollbar-track{background:#08001a}
+#arcade::-webkit-scrollbar-thumb{background:#7700ff;border-radius:3px}
+
+/* responsive */
+@media(max-width:600px){
+  .nav-links{display:none}
+  .hero h1{font-size:1.8rem}
+  .calc-wrapper{padding:1.2rem}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ MATH SITE ============ -->
+<div id="math-site">
+
+<nav>
+  <div class="logo">Math<span>Calc</span> Pro</div>
+  <div class="nav-links">
+    <a href="#calculator">Calculator</a>
+    <a href="#topics">Topics</a>
+    <a href="#formulas">Formulas</a>
+    <a href="#articles">Articles</a>
+    <a href="#faq">FAQ</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <h1>The Ultimate <span>Mathematics</span><br>Calculator & Reference</h1>
+  <p>From basic arithmetic to advanced calculus — your all-in-one math companion for students, engineers, and curious minds.</p>
+  <div class="hero-badges">
+    <span class="badge">✓ Free Forever</span>
+    <span class="badge">✓ 500+ Formulas</span>
+    <span class="badge">✓ Step-by-Step</span>
+    <span class="badge">✓ All Math Levels</span>
+  </div>
+</section>
+
+<!-- CALCULATOR -->
+<section class="section" id="calculator">
+  <div class="section-title">Scientific Calculator</div>
+  <p class="section-subtitle">Full-featured calculator for everyday and advanced math</p>
+  <div class="divider"></div>
+  <div class="calc-wrapper">
+    <div class="calc-display">
+      <div class="calc-expr" id="calc-expr"></div>
+      <div class="calc-main" id="calc-main">0</div>
+    </div>
+    <div class="calc-grid">
+      <button class="calc-btn btn-clear btn-wide" onclick="calcFn('clear')">AC</button>
+      <button class="calc-btn btn-op" onclick="calcFn('sign')">+/−</button>
+      <button class="calc-btn btn-op" onclick="calcFn('pct')">%</button>
+
+      <button class="calc-btn btn-op" onclick="calcFn('sqrt')">√</button>
+      <button class="calc-btn btn-op" onclick="calcFn('pow')">xʸ</button>
+      <button class="calc-btn btn-op" onclick="calcFn('log')">log</button>
+      <button class="calc-btn btn-op" onclick="calcFn('ln')">ln</button>
+
+      <button class="calc-btn btn-num" onclick="calcNum('7')">7</button>
+      <button class="calc-btn btn-num" onclick="calcNum('8')">8</button>
+      <button class="calc-btn btn-num" onclick="calcNum('9')">9</button>
+      <button class="calc-btn btn-op" onclick="calcOp('÷')">÷</button>
+
+      <button class="calc-btn btn-num" onclick="calcNum('4')">4</button>
+      <button class="calc-btn btn-num" onclick="calcNum('5')">5</button>
+      <button class="calc-btn btn-num" onclick="calcNum('6')">6</button>
+      <button class="calc-btn btn-op" onclick="calcOp('×')">×</button>
+
+      <button class="calc-btn btn-num" onclick="calcNum('1')">1</button>
+      <button class="calc-btn btn-num" onclick="calcNum('2')">2</button>
+      <button class="calc-btn btn-num" onclick="calcNum('3')">3</button>
+      <button class="calc-btn btn-op" onclick="calcOp('−')">−</button>
+
+      <button class="calc-btn btn-num btn-wide" onclick="calcNum('0')">0</button>
+      <button class="calc-btn btn-num" onclick="calcNum('.')">.</button>
+      <button class="calc-btn btn-op" onclick="calcOp('+')">+</button>
+
+      <button class="calc-btn btn-eq btn-wide" onclick="calcFn('eq')">=</button>
+      <button class="calc-btn btn-op" onclick="calcFn('back')">⌫</button>
+      <button class="calc-btn btn-op" onclick="calcFn('pi')">π</button>
+    </div>
+    <div class="calc-secret-hint" style="opacity:.18;font-size:.65rem;letter-spacing:.22em;color:#8899cc;user-select:none">1 · 3 · 3 · 7</div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stats-inner">
+    <div><div class="stat-num">2.3M+</div><div class="stat-label">Monthly Users</div></div>
+    <div><div class="stat-num">500+</div><div class="stat-label">Math Formulas</div></div>
+    <div><div class="stat-num">12</div><div class="stat-label">Math Branches</div></div>
+    <div><div class="stat-num">99.9%</div><div class="stat-label">Calculation Accuracy</div></div>
+  </div>
+</div>
+
+<!-- TOPICS -->
+<section class="section" id="topics">
+  <div class="section-title">Math Topics Covered</div>
+  <p class="section-subtitle">Explore every branch of mathematics from the fundamentals to advanced theory</p>
+  <div class="divider"></div>
+  <div class="topics-grid">
+    <div class="topic-card" style="--tc:#1a6cff">
+      <div class="topic-icon">➕</div>
+      <h3>Arithmetic & Number Theory</h3>
+      <p>Prime numbers, divisibility, GCD, LCM, modular arithmetic, and the fundamental theorem of arithmetic.</p>
+    </div>
+    <div class="topic-card" style="--tc:#7c3aed">
+      <div class="topic-icon">🔣</div>
+      <h3>Algebra</h3>
+      <p>Linear and quadratic equations, polynomials, factoring, systems of equations, inequalities, and functions.</p>
+    </div>
+    <div class="topic-card" style="--tc:#0891b2">
+      <div class="topic-icon">📐</div>
+      <h3>Geometry</h3>
+      <p>Euclidean geometry, triangles, circles, polygons, area, volume, the Pythagorean theorem, and coordinate geometry.</p>
+    </div>
+    <div class="topic-card" style="--tc:#059669">
+      <div class="topic-icon">📈</div>
+      <h3>Trigonometry</h3>
+      <p>Sine, cosine, tangent, inverse trig functions, the unit circle, identities, and the law of sines and cosines.</p>
+    </div>
+    <div class="topic-card" style="--tc:#dc2626">
+      <div class="topic-icon">∫</div>
+      <h3>Calculus</h3>
+      <p>Limits, derivatives, integration, the fundamental theorem, Taylor series, and multivariable calculus.</p>
+    </div>
+    <div class="topic-card" style="--tc:#d97706">
+      <div class="topic-icon">📊</div>
+      <h3>Statistics & Probability</h3>
+      <p>Mean, median, mode, standard deviation, normal distribution, hypothesis testing, and Bayesian probability.</p>
+    </div>
+    <div class="topic-card" style="--tc:#9333ea">
+      <div class="topic-icon">🔢</div>
+      <h3>Linear Algebra</h3>
+      <p>Vectors, matrices, determinants, eigenvalues, eigenvectors, vector spaces, and linear transformations.</p>
+    </div>
+    <div class="topic-card" style="--tc:#0284c7">
+      <div class="topic-icon">∞</div>
+      <h3>Discrete Mathematics</h3>
+      <p>Graph theory, combinatorics, logic, set theory, Boolean algebra, and mathematical induction.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FORMULAS -->
+<section class="section" id="formulas" style="background:#f7f9ff;max-width:none;padding:4rem 2rem">
+  <div style="max-width:1100px;margin:0 auto">
+  <div class="section-title">Essential Math Formulas</div>
+  <p class="section-subtitle">Quick-reference formulas every math student needs to know</p>
+  <div class="divider"></div>
+  <div class="formulas-grid">
+    <div class="formula-box">
+      <h4>Quadratic Formula</h4>
+      <div class="formula">x = (−b ± √(b²−4ac)) / 2a</div>
+      <p style="font-size:.82rem;color:#556;margin-top:.5rem">Solves ax² + bx + c = 0 for any real or complex roots.</p>
+    </div>
+    <div class="formula-box">
+      <h4>Pythagorean Theorem</h4>
+      <div class="formula">a² + b² = c²</div>
+      <p style="font-size:.82rem;color:#556;margin-top:.5rem">Relates the three sides of any right-angled triangle.</p>
+    </div>
+    <div class="formula-box">
+      <h4>Area of a Circle</h4>
+      <div class="formula">A = π r²</div>
+      <div class="formula">C = 2πr</div>
+      <p style="font-size:.82rem;color:#556;margin-top:.5rem">Where r is the radius and π ≈ 3.14159…</p>
+    </div>
+    <div class="formula-box">
+      <h4>Euler's Identity</h4>
+      <div class="formula">e^(iπ) + 1 = 0</div>
+      <p style="font-size:.82rem;color:#556;margin-top:.5rem">Considered the most beautiful equation in mathematics.</p>
+    </div>
+    <div class="formula-box">
+      <h4>Derivative Rules</h4>
+      <div class="formula">d/dx [xⁿ] = n·xⁿ⁻¹</div>
+      <div class="formula">d/dx [eˣ] = eˣ</div>
+    </div>
+    <div class="formula-box">
+      <h4>Integration</h4>
+      <div class="formula">∫ xⁿ dx = xⁿ⁺¹/(n+1) + C</div>
+      <div class="formula">∫ eˣ dx = eˣ + C</div>
+    </div>
+    <div class="formula-box">
+      <h4>Binomial Theorem</h4>
+      <div class="formula">(a+b)ⁿ = Σ C(n,k) aⁿ⁻ᵏ bᵏ</div>
+      <p style="font-size:.82rem;color:#556;margin-top:.5rem">Expands powers of binomial expressions.</p>
+    </div>
+    <div class="formula-box">
+      <h4>Standard Deviation</h4>
+      <div class="formula">σ = √(Σ(xᵢ−μ)²/N)</div>
+      <p style="font-size:.82rem;color:#556;margin-top:.5rem">Measures spread around the mean in a dataset.</p>
+    </div>
+    <div class="formula-box">
+      <h4>Logarithm Rules</h4>
+      <div class="formula">log(ab) = log a + log b</div>
+      <div class="formula">log(aⁿ) = n·log a</div>
+    </div>
+    <div class="formula-box">
+      <h4>Trig Identities</h4>
+      <div class="formula">sin²θ + cos²θ = 1</div>
+      <div class="formula">tan θ = sin θ / cos θ</div>
+    </div>
+    <div class="formula-box">
+      <h4>Distance Formula</h4>
+      <div class="formula">d = √((x₂−x₁)² + (y₂−y₁)²)</div>
+      <p style="font-size:.82rem;color:#556;margin-top:.5rem">Distance between two points in a coordinate plane.</p>
+    </div>
+    <div class="formula-box">
+      <h4>Compound Interest</h4>
+      <div class="formula">A = P(1 + r/n)^(nt)</div>
+      <p style="font-size:.82rem;color:#556;margin-top:.5rem">Models exponential financial growth over time.</p>
+    </div>
+  </div>
+  </div>
+</section>
+
+<!-- ARTICLES -->
+<section class="section" id="articles">
+  <div class="section-title">Math Explained</div>
+  <p class="section-subtitle">Deep dives into the most important mathematical concepts</p>
+  <div class="divider"></div>
+  <div class="articles-grid">
+    <div class="article-card">
+      <div class="article-header">
+        <span class="article-tag">Number Theory</span>
+        <h3>Why Are Prime Numbers So Important?</h3>
+      </div>
+      <div class="article-body">Prime numbers are the atoms of arithmetic — every integer greater than 1 is either prime or can be uniquely expressed as a product of primes. This fundamental theorem underlies modern cryptography, making primes the backbone of internet security (RSA encryption). The distribution of primes follows patterns described by the Riemann Hypothesis, one of math's greatest unsolved problems.</div>
+    </div>
+    <div class="article-card">
+      <div class="article-header">
+        <span class="article-tag">Calculus</span>
+        <h3>The Fundamental Theorem of Calculus</h3>
+      </div>
+      <div class="article-body">The FTC bridges the two main operations of calculus: differentiation and integration. It states that differentiation and integration are inverse operations, meaning the derivative of an integral returns the original function. This connects areas under curves (integrals) to rates of change (derivatives) — a profound unification discovered independently by Newton and Leibniz.</div>
+    </div>
+    <div class="article-card">
+      <div class="article-header">
+        <span class="article-tag">Algebra</span>
+        <h3>Understanding the Quadratic Formula</h3>
+      </div>
+      <div class="article-body">The quadratic formula solves any equation of the form ax² + bx + c = 0. The discriminant (b²−4ac) tells us everything: positive → two real roots, zero → one repeated root, negative → two complex roots. Derived by completing the square, it's one of the first truly general formulas in algebra and remains fundamental across physics, engineering, and economics.</div>
+    </div>
+    <div class="article-card">
+      <div class="article-header">
+        <span class="article-tag">Geometry</span>
+        <h3>Pi (π): The Most Famous Constant</h3>
+      </div>
+      <div class="article-body">Pi appears in the ratio of any circle's circumference to its diameter and is irrational — its decimal expansion never repeats. It shows up in probability (Buffon's needle), Fourier analysis, and even quantum mechanics. Mathematicians have computed π to over 100 trillion decimal places, yet its digits remain essentially random with no discernible pattern.</div>
+    </div>
+    <div class="article-card">
+      <div class="article-header">
+        <span class="article-tag">Statistics</span>
+        <h3>The Normal Distribution & Why It's Everywhere</h3>
+      </div>
+      <div class="article-body">The bell curve appears naturally whenever a quantity is the sum of many small independent random effects — heights, test scores, measurement errors. The Central Limit Theorem guarantees that sample means approach a normal distribution regardless of the underlying distribution, which is why standard deviation and z-scores are so universally useful in science.</div>
+    </div>
+    <div class="article-card">
+      <div class="article-header">
+        <span class="article-tag">Logic</span>
+        <h3>Gödel's Incompleteness Theorems</h3>
+      </div>
+      <div class="article-body">In 1931, Kurt Gödel proved that any sufficiently powerful mathematical system contains true statements that cannot be proven within that system. This shattered the dream of a complete and consistent foundation for all mathematics. Gödel's work showed that mathematics is inherently open-ended — there will always be truths beyond formal proof.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+  <div class="section-title">Frequently Asked Questions</div>
+  <p class="section-subtitle">Common questions about mathematics and using MathCalc Pro</p>
+  <div class="divider"></div>
+  <div class="faq-list">
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">What is the order of operations in mathematics? <span>▾</span></div>
+      <div class="faq-a">PEMDAS/BODMAS: Parentheses, Exponents, Multiplication & Division (left to right), Addition & Subtraction (left to right). Always evaluate expressions inside parentheses first, then exponents, before handling multiplication or division from left to right, and finally addition or subtraction.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">What is the difference between a permutation and a combination? <span>▾</span></div>
+      <div class="faq-a">Permutations count arrangements where order matters: P(n,r) = n!/(n−r)!. Combinations count selections where order doesn't matter: C(n,r) = n!/(r!(n−r)!). Example: choosing a committee (combination) vs. assigning president/VP/treasurer roles (permutation).</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">How do I calculate the area under a curve? <span>▾</span></div>
+      <div class="faq-a">Use definite integration. The area under f(x) between x=a and x=b equals ∫ₐᵇ f(x) dx. Find the antiderivative F(x), then compute F(b) − F(a). For irregular curves without closed-form antiderivatives, use numerical methods like Simpson's Rule or the Trapezoidal Rule.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">What makes a number irrational? <span>▾</span></div>
+      <div class="faq-a">An irrational number cannot be expressed as a fraction p/q where p and q are integers. Its decimal expansion is non-terminating and non-repeating. Famous examples: π ≈ 3.14159…, e ≈ 2.71828…, √2 ≈ 1.41421…. The existence of irrationals was proven by the ancient Greeks and reportedly disturbed the Pythagoreans deeply.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Is MathCalc Pro free to use? <span>▾</span></div>
+      <div class="faq-a">Yes! MathCalc Pro is completely free to use. All formulas, the calculator, and all reference materials are available without registration or payment. We believe mathematical knowledge should be accessible to everyone.</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h4>MathCalc Pro</h4>
+      <p style="font-size:.82rem;line-height:1.6">Your ultimate online mathematics reference and calculator. Built for students, educators, engineers, and lifelong learners.</p>
+    </div>
+    <div>
+      <h4>Topics</h4>
+      <a href="#">Arithmetic</a>
+      <a href="#">Algebra</a>
+      <a href="#">Geometry</a>
+      <a href="#">Calculus</a>
+      <a href="#">Statistics</a>
+    </div>
+    <div>
+      <h4>Tools</h4>
+      <a href="#">Scientific Calculator</a>
+      <a href="#">Formula Reference</a>
+      <a href="#">Unit Converter</a>
+      <a href="#">Graphing Tool</a>
+    </div>
+    <div>
+      <h4>Resources</h4>
+      <a href="#">Math Dictionary</a>
+      <a href="#">Practice Problems</a>
+      <a href="#">Video Lessons</a>
+      <a href="#">About Us</a>
+    </div>
+  </div>
+  <div class="footer-copy">© 2026 MathCalc Pro. All rights reserved. Mathematics for everyone.<span style="color:#111d45;font-size:.72rem;letter-spacing:.18em;margin-left:.8rem;user-select:none"> · 1337 ·</span></div>
+</footer>
+
+</div><!-- end math-site -->
+
+<!-- ============ ARCADE ============ -->
+<div id="arcade">
+  <div class="arcade-header">
+    <div>
+      <div class="arcade-logo">🕹️ SECRET ARCADE</div>
+      <div class="arcade-sub">You found the hidden code. Welcome, explorer.</div>
+    </div>
+    <button class="exit-btn" onclick="exitArcade()">✕ Exit</button>
+  </div>
+  <div class="arcade-body">
+    <div class="arcade-title">🎮 GAME ZONE 🎮</div>
+    <div class="arcade-subtitle">42 games unlocked — click any card to play</div>
+    <div class="games-grid">
+      <div class="game-card" onclick="launchGame('/iframe/81.html','Cluster Rush')"><div class="game-emoji">🚛</div><div class="game-name">Cluster Rush</div><div class="game-desc">Truck-hopping madness</div></div>
+      <div class="game-card" onclick="launchGame('/iframe/205-f.html','Buckshot Roulette')"><div class="game-emoji">🔫</div><div class="game-name">Buckshot Roulette</div><div class="game-desc">Psychological thriller</div></div>
+      <div class="game-card" onclick="launchGame('/iframe/267.html','Pizza Tower')"><div class="game-emoji">🍕</div><div class="game-name">Pizza Tower</div><div class="game-desc">Fast-paced platformer</div></div>
+      <div class="game-card" onclick="launchGame('/iframe/465.html','Cuphead')"><div class="game-emoji">☕</div><div class="game-name">Cuphead</div><div class="game-desc">Brutal run &amp; gun</div></div>
+      <div class="game-card" onclick="launchGame('/iframe/217-c.html','Hotline Miami')"><div class="game-emoji">🌴</div><div class="game-name">Hotline Miami</div><div class="game-desc">Top-down action</div></div>
+      <div class="game-card" onclick="launchGame('/iframe/427-z.html','OMORI')"><div class="game-emoji">🌸</div><div class="game-name">OMORI</div><div class="game-desc">RPG psychological horror</div></div>
+      <div class="game-card" onclick="launchGame('/iframe/557.html','Getting Over It')"><div class="game-emoji">🪣</div><div class="game-name">Getting Over It</div><div class="game-desc">Brutally hard climbing</div></div>
+      <div class="game-card" onclick="launchGame('/iframe/216.html',&quot;That\'s Not My Neighbor&quot;)"><div class="game-emoji">🚪</div><div class="game-name">That's Not My Neighbor</div><div class="game-desc">Doorman detective puzzle</div></div>
+      <div class="game-card" onclick="launchGame('/iframe/196-fixed.html','ULTRAKILL')"><div class="game-emoji">⚡</div><div class="game-name">ULTRAKILL</div><div class="game-desc">Ultra-fast FPS action</div></div>
+      <div class="game-card" onclick="launchGame('/iframe/542-a.html','Karlson')"><div class="game-emoji">🥛</div><div class="game-name">Karlson</div><div class="game-desc">Parkour FPS shooter</div></div>
+      <div class="game-card" onclick="launchGame('/iframe/462.html','Dead Plate')"><div class="game-emoji">🍽️</div><div class="game-name">Dead Plate</div><div class="game-desc">Horror visual novel</div></div>
+      <div class="game-card" onclick="launchGame('/iframe/65-fixed.html',&quot;Baldi\'s Basics&quot;)"><div class="game-emoji">📏</div><div class="game-name">Baldi's Basics</div><div class="game-desc">School survival horror</div></div>
+      <div class="game-card" onclick="launchGame('/iframe/194-a.html','People Playground')"><div class="game-emoji">🧪</div><div class="game-name">People Playground</div><div class="game-desc">Physics sandbox chaos</div></div>
+      <div class="game-card" onclick="launchGame('/iframe/184.html','Undertale')"><div class="game-emoji">❤️</div><div class="game-name">Undertale</div><div class="game-desc">Classic RPG adventure</div></div>
+      <div class="game-card" onclick="launchGame('/iframe/425.html','Deltarune')"><div class="game-emoji">💔</div><div class="game-name">Deltarune</div><div class="game-desc">Undertale follow-up RPG</div></div>
+      <div class="game-card" onclick="launchGame('/iframe/198.html','Slope')"><div class="game-emoji">🔵</div><div class="game-name">Slope</div><div class="game-desc">Endless ball runner</div></div>
+      <div class="game-card" onclick="launchGame('/iframe/785-upd2.html','Geometry Dash')"><div class="game-emoji">🔷</div><div class="game-name">Geometry Dash</div><div class="game-desc">Rhythm platformer</div></div>
+      <div class="game-card" onclick="launchGame('/iframe/554.html','Yandere Simulator')"><div class="game-emoji">🗡️</div><div class="game-name">Yandere Simulator</div><div class="game-desc">High school stealth</div></div>
+      <div class="game-card" onclick="launchGame('/iframe/8-wow.html','Friday Night Funkin\'')"><div class="game-emoji">🎵</div><div class="game-name">Friday Night Funkin'</div><div class="game-desc">Rhythm battle game</div></div>
+      <div class="game-card" onclick="launchGame('/iframe/450.html','Amanda the Adventurer')"><div class="game-emoji">📺</div><div class="game-name">Amanda the Adventurer</div><div class="game-desc">Creepy horror adventure</div></div>
+      <div class="game-card" onclick="launchGame('/iframe/38.html','Five Nights at Freddy\'s')"><div class="game-emoji">🐻</div><div class="game-name">Five Nights at Freddy's</div><div class="game-desc">Survival horror classic</div></div>
+      <div class="game-card" onclick="launchGame('/iframe/370-f.html','Smash Karts')"><div class="game-emoji">🏎️</div><div class="game-name">Smash Karts</div><div class="game-desc">Multiplayer kart battle</div></div>
+      <div class="game-card" onclick="launchGame('/iframe/82-a.html','Cookie Clicker')"><div class="game-emoji">🍪</div><div class="game-name">Cookie Clicker</div><div class="game-desc">Idle clicking addiction</div></div>
+      <div class="game-card" onclick="launchGame('/iframe/33.html','Retro Bowl')"><div class="game-emoji">🏈</div><div class="game-name">Retro Bowl</div><div class="game-desc">Old-school football</div></div>
+      <div class="game-card" onclick="launchGame('/iframe/177.html','Run 3')"><div class="game-emoji">🏃</div><div class="game-name">Run 3</div><div class="game-desc">Endless tunnel runner</div></div>
+      <div class="game-card" onclick="launchGame('/iframe/624.html','Happy Wheels')"><div class="game-emoji">🩸</div><div class="game-name">Happy Wheels</div><div class="game-desc">Ragdoll physics mayhem</div></div>
+      <div class="game-card" onclick="launchGame('/iframe/11.html','Stickman Hook')"><div class="game-emoji">🕸️</div><div class="game-name">Stickman Hook</div><div class="game-desc">Swing through levels</div></div>
+      <div class="game-card" onclick="launchGame('/iframe/276.html','Drift Boss')"><div class="game-emoji">🚗</div><div class="game-name">Drift Boss</div><div class="game-desc">One-button drifting</div></div>
+      <div class="game-card" onclick="launchGame('/iframe/1-fde.html','OvO')"><div class="game-emoji">🥚</div><div class="game-name">OvO</div><div class="game-desc">Precision platformer</div></div>
+      <div class="game-card" onclick="launchGame('/iframe/283.html','Rooftop Snipers')"><div class="game-emoji">🎯</div><div class="game-name">Rooftop Snipers</div><div class="game-desc">2-player rooftop duels</div></div>
+      <div class="game-card" onclick="launchGame('/iframe/57.html','Monkey Mart')"><div class="game-emoji">🐒</div><div class="game-name">Monkey Mart</div><div class="game-desc">Run your own store</div></div>
+      <div class="game-card" onclick="launchGame('/iframe/75-fix.html','Bloons TD 5')"><div class="game-emoji">🎈</div><div class="game-name">Bloons TD 5</div><div class="game-desc">Tower defense classic</div></div>
+      <div class="game-card" onclick="launchGame('/iframe/50.html','Vex 5')"><div class="game-emoji">💀</div><div class="game-name">Vex 5</div><div class="game-desc">Deadly obstacle course</div></div>
+      <div class="game-card" onclick="launchGame('/iframe/272.html','Basketball Stars')"><div class="game-emoji">🏀</div><div class="game-name">Basketball Stars</div><div class="game-desc">1v1 street basketball</div></div>
+      <div class="game-card" onclick="launchGame('/iframe/186.html','Ragdoll Archers')"><div class="game-emoji">🏹</div><div class="game-name">Ragdoll Archers</div><div class="game-desc">Floppy archery chaos</div></div>
+      <div class="game-card" onclick="launchGame('/iframe/342.html','Learn to Fly 3')"><div class="game-emoji">🐧</div><div class="game-name">Learn to Fly 3</div><div class="game-desc">Launch a penguin to space</div></div>
+      <div class="game-card" onclick="launchGame('/iframe/666.html','Stick War Legacy')"><div class="game-emoji">⚔️</div><div class="game-name">Stick War Legacy</div><div class="game-desc">Stickman army strategy</div></div>
+      <div class="game-card" onclick="launchGame('/iframe/114-f.html','2048')"><div class="game-emoji">🔢</div><div class="game-name">2048</div><div class="game-desc">Slide and merge tiles</div></div>
+      <div class="game-card" onclick="launchGame('/iframe/10.html','Temple Run 2')"><div class="game-emoji">🏛️</div><div class="game-name">Temple Run 2</div><div class="game-desc">Endless jungle escape</div></div>
+      <div class="game-card" onclick="launchGame('/iframe/51.html','Vex 6')"><div class="game-emoji">🔪</div><div class="game-name">Vex 6</div><div class="game-desc">Even deadlier obstacles</div></div>
+      <div class="game-card" onclick="launchGame('/iframe/96.html','Moto X3M')"><div class="game-emoji">🏍️</div><div class="game-name">Moto X3M</div><div class="game-desc">Bike stunt racing</div></div>
+      <div class="game-card" onclick="launchGame('/iframe/129.html','Flappy Bird')"><div class="game-emoji">🐦</div><div class="game-name">Flappy Bird</div><div class="game-desc">The original rage game</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- GAME IFRAME OVERLAY -->
+<div id="game-overlay" style="display:none;position:fixed;inset:0;z-index:10000;background:#000;flex-direction:column">
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:.5rem 1rem;background:#0d001f;border-bottom:2px solid #7700ff44;flex-shrink:0">
+    <span id="game-overlay-title" style="color:#fff;font-weight:800;font-size:1rem"></span>
+    <button onclick="closeIframeGame()" style="background:#ff0080;color:#fff;border:none;padding:.4rem 1.1rem;border-radius:8px;cursor:pointer;font-weight:700;font-size:.9rem">✕ Close</button>
+  </div>
+  <iframe id="game-iframe" src="" style="flex:1;border:none;width:100%;height:100%" allowfullscreen></iframe>
+</div>
+
+
+<script>
+// ===================== CALCULATOR =====================
+let calcVal = '0', calcExpr = '', calcOperator = null, calcPrevVal = null, calcNew = true, secretBuf = '';
+
+function updateDisp(){
+  document.getElementById('calc-main').textContent = calcVal;
+  document.getElementById('calc-expr').textContent = calcExpr;
+}
+function calcNum(d){
+  if(calcNew){calcVal = d==='.' ? '0.' : d; calcNew=false;}
+  else{
+    if(d==='.' && calcVal.includes('.')) return;
+    calcVal = calcVal==='0' && d!=='.' ? d : calcVal+d;
+  }
+  // secret code check
+  if(/^\d$/.test(d)){
+    secretBuf += d;
+    if(secretBuf.length > 6) secretBuf = secretBuf.slice(-6);
+    if(secretBuf.includes('1337')) enterArcade();
+  }
+  updateDisp();
+}
+function calcOp(op){
+  if(calcOperator && !calcNew) calcFn('eq');
+  calcPrevVal = parseFloat(calcVal);
+  calcExpr = calcVal + ' ' + op;
+  calcOperator = op; calcNew = true; updateDisp();
+}
+function calcFn(fn){
+  let v = parseFloat(calcVal);
+  if(fn==='clear'){calcVal='0';calcExpr='';calcOperator=null;calcPrevVal=null;calcNew=true;secretBuf='';}
+  else if(fn==='back'){calcVal=calcVal.length>1?calcVal.slice(0,-1):'0';}
+  else if(fn==='sign'){calcVal=String(-v);}
+  else if(fn==='pct'){calcVal=String(v/100);}
+  else if(fn==='sqrt'){calcVal=String(Math.sqrt(v));calcNew=true;}
+  else if(fn==='log'){calcVal=String(Math.log10(v));calcNew=true;}
+  else if(fn==='ln'){calcVal=String(Math.log(v));calcNew=true;}
+  else if(fn==='pi'){calcVal=String(Math.PI);calcNew=false;}
+  else if(fn==='pow'){calcPrevVal=v;calcExpr=calcVal+' ^';calcOperator='^';calcNew=true;}
+  else if(fn==='eq'){
+    if(calcOperator && calcPrevVal !== null){
+      let a=calcPrevVal, b=v, r;
+      if(calcOperator==='÷') r=b===0?'Error':a/b;
+      else if(calcOperator==='×') r=a*b;
+      else if(calcOperator==='−') r=a-b;
+      else if(calcOperator==='+') r=a+b;
+      else if(calcOperator==='^') r=Math.pow(a,b);
+      calcVal = r==='Error' ? 'Error' : String(parseFloat(r.toFixed(10)));
+      calcExpr=''; calcOperator=null; calcPrevVal=null; calcNew=true;
+    }
+  }
+  updateDisp();
+}
+
+// ===================== ARCADE TRANSITION =====================
+function enterArcade(){
+  document.getElementById('math-site').style.display='none';
+  document.getElementById('arcade').style.display='block';
+  secretBuf='';
+}
+function exitArcade(){
+  document.getElementById('arcade').style.display='none';
+  document.getElementById('math-site').style.display='block';
+  calcFn('clear');
+}
+
+// ===================== GAME IFRAME LAUNCHER =====================
+const BASE = 'https://genizymath.github.io';
+function launchGame(iframePath, title){
+  document.getElementById('game-overlay-title').textContent = title;
+  document.getElementById('game-iframe').src = BASE + iframePath;
+  document.getElementById('game-overlay').style.display = 'flex';
+}
+function closeIframeGame(){
+  document.getElementById('game-overlay').style.display = 'none';
+  document.getElementById('game-iframe').src = '';
+}
+
+// ===================== FAQ =====================
+function toggleFaq(el){
+  const a=el.nextElementSibling; a.classList.toggle('open');
+  el.querySelector('span').textContent=a.classList.contains('open')?'▴':'▾';
+}
+</script>
+</body>
+</html>
